@@ -5,7 +5,7 @@ from sklearn.ensemble import IsolationForest
 from sklearn.metrics import accuracy_score, precision_score, recall_score
 
 # 1. Application Title and Overview
-st.title("⚙️ AI Fault Detection System")
+st.title("AI Fault Detection System")
 st.write("Detect system anomalies and potential machine failures from operational sensor data using Machine Learning.")
 
 # 2. Generate Sample Operational Sensor Data (Temperature, Vibration, Pressure)
@@ -45,7 +45,7 @@ else:
         st.info("Please upload a CSV file or switch to the built-in dataset.")
         st.stop()
 
-st.subheader("📊 Operational Sensor Data Preview")
+st.subheader(" Operational Sensor Data Preview")
 st.dataframe(df.head(10))
 
 # 4. Train Isolation Forest Model (Anomaly Detection) on Button Click
@@ -65,7 +65,7 @@ if st.button("Run Fault Detection & Evaluate Model"):
         prec = round(precision_score(df["Actual_Fault"], df["Predicted_Fault"]) * 100, 2)
         rec = round(recall_score(df["Actual_Fault"], df["Predicted_Fault"]) * 100, 2)
         
-        st.subheader("📈 Model Evaluation Metrics")
+        st.subheader(" Model Evaluation Metrics")
         col1, col2, col3 = st.columns(3)
         col1.metric("Accuracy", f"{acc}%")
         col2.metric("Precision", f"{prec}%")
@@ -73,5 +73,5 @@ if st.button("Run Fault Detection & Evaluate Model"):
 
     # 6. Display Detected Faults
     detected_faults = df[df["Predicted_Fault"] == 1]
-    st.subheader(f"🚨 Detected Anomalies / Faults ({len(detected_faults)} found)")
+    st.subheader(f"Detected Anomalies / Faults ({len(detected_faults)} found)")
     st.dataframe(detected_faults)
